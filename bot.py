@@ -4,7 +4,7 @@ import vk_api
 from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
 from vk_api.utils import get_random_id
 
-TOKEN = os.environ.get("vk1.a.Jz-PaLpS_Gu3-ZWFJO-MYENGOC7_eYlTpG4yewh9bFfDq_A7jYN3sjr4t4EQUJc3ytWCgS1VQTpTuuv-vHMWhQOf_0G7doOPUuf5y27GsJ7wktqyb0UfCrSH2ryCuWRgbT3NMaAkMVY-M8Fs4HwUH2T-WcEK9WVmJ7OIFp8OSJafDZaxHKmWoDNAYfHbX-7J-EUAXzLiHiBsGqVAprLBjA")
+TOKEN = os.environ.get("VK_TOKEN")
 
 if not TOKEN:
     raise ValueError("Не задан токен VK_TOKEN в переменных окружения!")
