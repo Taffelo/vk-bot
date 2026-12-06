@@ -1,0 +1,29 @@
+name: VK Bot 24/7
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  actions: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -r requirements.txt
+      - env:
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
+        run: |
+          timeout -s SIGINT 19800s python bot.py || true
+      - if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run "VK Bot 24/7" --repo ${{ github.repository }}
